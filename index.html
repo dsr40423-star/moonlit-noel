@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="icon" href="data:,"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="referrer" content="no-referrer"><title>星光来信 · 给你的圣诞贺卡</title>
+<meta name="description" content="圣诞夜，有一封信从云端飘来。点亮星光，许个愿吧。">
+<meta name="theme-color" content="#091426">
+<link rel="preload" href="sky.webp" as="image">
+<link rel="preload" href="cloud.webp" as="image">
+<link rel="preload" href="env.webp" as="image">
+<style>
+#hit{-webkit-touch-callout:none} #load{background:linear-gradient(#09142638,#09142686),url('sky.webp') center/cover;text-shadow:0 2px 16px #081426}
+
+@font-face{font-family:Noel;src:url(noel.woff2)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#091426;color:#fff3d5;font-family:"Songti SC","STSong",serif}
+body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#394253,#0e182b 60%,#050d1d)}
+#stage{height:min(100%,217vw);aspect-ratio:9/16;position:relative;isolation:isolate;box-shadow:0 0 9vw #02070d70;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;max-width:100vw}
+@media (max-aspect-ratio:9/16){#stage{height:100%;aspect-ratio:auto;width:100vw}#scene{object-fit:cover}}
+#scene,#hit{position:absolute;inset:0;width:100%;height:100%;display:block}
+button,a{color:inherit;font:inherit;background:none;border:none;padding:0;text-decoration:none;cursor:pointer}
+#hit{cursor:default;touch-action:none;outline-offset:-5px}
+#hit.ready{cursor:pointer}
+#mute{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;display:grid;place-items:center;background:#1120365e;border:1px solid #f3daab77;border-radius:50%;width:39px;height:39px;backdrop-filter:blur(7px)}
+#mute svg{width:21px;height:21px}
+#mute.audible .bar{display:none}
+#done{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:0;right:0;display:flex;align-items:center;justify-content:center;gap:15px;opacity:0;visibility:hidden;transition:opacity .7s}
+#done.show{opacity:1;visibility:visible}
+#done>*{font-size:14px;letter-spacing:2px;padding:11px 18px;background:#10213ace;border:1px solid #fce5b699;border-radius:40px;box-shadow:0 3px 17px #20132e33}
+#save{color:#382538;background:#fff0d7f2}
+#load{position:absolute;pointer-events:none;inset:0;display:grid;place-items:center;font:34px Noel,serif}
+#preview{position:fixed;z-index:4;inset:0;text-align:center;background:#071021f0;display:grid;align-content:center;justify-content:center;justify-items:center;gap:14px}
+#preview[hidden]{display:none}
+#preview img{height:min(78dvh,148vw);max-width:95vw;object-fit:contain;-webkit-touch-callout:default;user-select:auto}
+#preview button,#preview a{padding:10px;margin:6px}
+
+#stage{container-type:inline-size}
+#choose{position:absolute;top:72.3%;width:100%;display:flex;align-items:center;justify-content:center;color:#fff4dc;text-align:center;pointer-events:none;text-shadow:0 2px 4px #0c1325;animation:enter .6s both;transform:translateY(-50%)}
+#choose[hidden],#choose button[hidden],#done [hidden]{display:none}
+#choose::before{position:absolute;z-index:-1;inset:-45% 0 -55%;content:"";background:linear-gradient(transparent,rgba(7,16,25,.74) 37%,rgba(7,16,25,.69) 66%,transparent)}
+#info{width:53%;line-height:1.55}
+#identity{font-size:clamp(16px,4.7cqw,24px);letter-spacing:1px}
+#instruction,#count{font-size:clamp(12px,3.55cqw,17px);color:#fae4c0}
+#count{font-family:Georgia,serif;font-size:13px;letter-spacing:2px}
+#choose button{pointer-events:auto;min-width:54px;min-height:46px;font-size:14px;letter-spacing:1px;color:#fff5d7}
+#choose.busy button{pointer-events:none}
+#done{gap:8px}
+#done>*{font-size:14px;letter-spacing:1px;padding:11px min(3cqw,16px);white-space:nowrap}
+#choose.fixed #identity{order:2}
+#choose.fixed #info{display:flex;flex-direction:column}
+@keyframes enter{from{opacity:0;transform:translateY(-34%)}to{opacity:1;transform:translateY(-50%)}}
+</style>
+<main id="stage">
+<canvas id="scene" aria-label="圣诞夜，月光独角兽送来一封信"></canvas>
+<div id="load">Christmas Eve</div>
+<button id="hit" aria-label="等待来信" disabled></button>
+<button id="mute" aria-label="开启声音"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M9 16V5l11-2v12M9 7l11-2"/><ellipse cx="6" cy="17" rx="3" ry="2.25"/><ellipse cx="17" cy="15" rx="3" ry="2.25"/><path class="bar" d="M3 2l18 20"/></svg></button>
+<section id="choose" hidden><button id="prev" aria-label="上一位守护神">上一位</button><div id="info" aria-live="polite"><div id="identity"></div><div id="instruction"></div><div id="count"></div></div><button id="next" aria-label="下一位守护神">下一位</button></section><div id="done"><button id="other">换个心愿</button><button id="again">再看一次</button><button id="save">收藏贺卡</button></div>
+</main>
+<section id="preview" hidden><img id="still" alt="Merry Christmas, with love.🎄"><div>长按图片保存到相册</div><div><a id="saveFile" download="月光独角兽.png">下载图片</a><button id="back">返回</button></div></section>
+<script src="./wish.js?v=8"></script>
+</html>
